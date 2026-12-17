@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!--
+  WEBMIETE24 · BAUANLEITUNGS-SEITE (feste Vorlage für alle Erklärvideos)
+  Regeln: erklaer-3d/_vorlagen/ANLEITUNG-SEITE-REGELN.md
+  NUR den Block "INHALT" unten (const A = {...}) und das Titelbild (HERO) ändern.
+  Design, Reihenfolge der Abschnitte und CSS bleiben bei jeder Anleitung gleich.
+  Im Text erlaubt: <b>, <code>, <a href>. Platzhalter zum Ersetzen in GROSSBUCHSTABEN schreiben.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die KI baut dein 3D-Modell</title>
+<meta name="claude:search" content="Deutsche Schritt-für-Schritt-Bauanleitung von WebMiete24 zum Reel BLENDER: So verbindest du Claude Code über MCP for Blender mit dem kostenlosen 3D-Programm Blender und lädst die 95 kostenlosen Blender Skills. Danach beschreibst du in normalen Sätzen, was du willst, und Claude baut es. Ehrlich zu Kosten (Claude-Abo ab Pro) und Grenzen. Dunkelblaue Kopfgrafik mit sechs Helfern, Blau und Mint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+mark{background:none;color:inherit;border-bottom:2px solid var(--mint);font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1220,#eef3fb);--soft:light-dark(#4a5568,#a9b6c9);--card:light-dark(#f2f7ff,#121c30);--line:light-dark(#d6e4f5,#22324f);--blue:#0088ff;--mint:#3ee8b5;--acc:light-dark(#0070d6,#3ee8b5);--night:#0b1220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+h1,h2,.big{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(44px,11vw,72px)}
+h2{font-size:clamp(34px,7vw,48px);margin-bottom:10px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--night);color:#eef3fb;padding:28px 0 8px}
+header .tag{font-weight:600;color:var(--mint);font-size:15px;margin-bottom:10px}
+header p.lead{font-size:18px;color:#c9d6ea;max-width:34em}
+header svg{display:block;width:100%;height:auto;margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.facts div{background:#121c30;border:1px solid #22324f;border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:28px;line-height:1;color:var(--mint)}
+.facts span{font-size:14px;color:#a9b6c9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{--fade:linear-gradient(90deg,#000 85%,transparent)}nav .scroll{-webkit-mask-image:var(--fade);mask-image:var(--fade);display:flex;gap:6px;padding:8px 18px;max-width:760px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 13px;border-radius:999px;background:var(--card);min-height:40px}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.honest{display:grid;gap:10px}
+.honest div{border-radius:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line)}
+.honest b{display:block;font-size:18px;margin-bottom:2px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.num{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:30px}
+.step.last .num{background:var(--mint);color:var(--night)}
+.time{display:inline-block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+ol.do,ul.do{padding-left:22px;margin:0 0 14px}ol.do li,ul.do li{margin-bottom:6px}
+.prompt{position:relative;background:var(--night);color:#e9f1ff;border-radius:14px;padding:16px 16px 14px;margin:10px 0 16px;border:1px solid #22324f}
+.prompt .lbl{font-size:13px;font-weight:700;color:var(--mint);margin-bottom:6px}
+.prompt pre{margin:0;white-space:pre-wrap;font:15px/1.55 "Josefin Sans",system-ui,sans-serif}
+.prompt button{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--mint);color:var(--night);font:700 16px "Josefin Sans",sans-serif;cursor:pointer}
+.tip{border-left:4px solid var(--mint);background:var(--card);padding:12px 14px;border-radius:0 12px 12px 0;margin:10px 0 14px;font-size:16px}
+.grid6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}.grid6 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.grid6 b{display:block;font-size:16px}
+.grid6 .start{border-color:var(--blue)}
+.grid6 .start b::after{content:" · Start";color:var(--acc);font-weight:600}
+.cost{display:grid;gap:8px;margin:8px 0 14px}
+.cost div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.cost span:last-child{font-weight:700}
+footer{background:var(--night);color:#c9d6ea;padding:34px 0 40px}
+footer .big{font-size:clamp(40px,10vw,64px);color:#fff}
+footer .big em{font-style:normal;color:var(--mint)}
+footer a{color:var(--mint)}
+footer small{display:block;margin-top:18px;font-size:14px;color:#8c9bb3}
+@media(max-width:480px){.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:24px}.step{grid-template-columns:40px minmax(0,1fr);gap:10px}.num{width:40px;height:40px;font-size:24px}.grid6{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="tag" id="tag"></div>
+ <h1 id="titel"></h1>
+ <p class="lead" id="lead"></p>
+ <!-- HERO: ein Bild aus dem Video-Thema (SVG, Marke Blau/Mint auf #0B1220) -->
+  <svg viewBox="40 50 640 240" role="img" aria-label="Sechs kleine KI-Helfer für Modell, Material, Licht, Kamera und Render, angeführt vom Bauleiter. Auf dem Handy steht: Bau mir einen Sportwagen.">
+   <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0088ff" stop-opacity=".35"/><stop offset="1" stop-color="#0088ff" stop-opacity="0"/></radialGradient></defs>
+   <ellipse cx="250" cy="160" rx="230" ry="130" fill="url(#g)"/>
+   <ellipse cx="250" cy="175" rx="170" ry="62" fill="#16233d" stroke="#2a3d63" stroke-width="2"/>
+   <g id="bots" font-family="Josefin Sans, sans-serif" font-size="17" font-weight="600" fill="#c9d6ea" text-anchor="middle"></g>
+   <path d="M420 175 C 470 175, 480 150, 530 150" fill="none" stroke="#0088ff" stroke-width="4" stroke-dasharray="8 8"/>
+   <rect x="530" y="60" width="130" height="220" rx="22" fill="#0e1830" stroke="#3a5288" stroke-width="3"/>
+   <rect x="546" y="84" width="98" height="96" rx="10" fill="#1d2d4f"/>
+   <text x="595" y="122" font-family="Josefin Sans, sans-serif" font-size="14" fill="#c9d6ea" text-anchor="middle">Bau mir einen</text>
+   <text x="595" y="142" font-family="Josefin Sans, sans-serif" font-size="14" fill="#c9d6ea" text-anchor="middle">Sportwagen.</text>
+   <rect x="552" y="196" width="86" height="44" rx="22" fill="#3ee8b5"/>
+   <text x="595" y="224" font-family="Josefin Sans, sans-serif" font-size="16" font-weight="700" fill="#0b1220" text-anchor="middle">Los</text>
+   <text x="595" y="268" font-family="Josefin Sans, sans-serif" font-size="13" fill="#8c9bb3" text-anchor="middle">das bist du</text>
+  </svg>
+ <div class="facts" id="facts"></div>
+</div></header>
+<nav aria-label="Abschnitte"><div class="scroll" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap">
+ <div class="big" id="merksatz"></div>
+ <p style="margin-top:16px">Fragen? Schreib uns auf Instagram: <b>@webmiete24</b></p>
+ <small id="stand"></small>
+</div></footer>
+<script>
+{
+/* ================= INHALT (nur das hier ändern) ================= */
+const A = {
+ "stichwort": "BLENDER",
+ "titel": "Die KI baut dein 3D-Modell",
+ "lead": "Du beschreibst in normalen Sätzen, was du willst. Claude baut es in Blender, dem kostenlosen 3D-Programm. So richtest du es Schritt für Schritt ein.",
+ "heroLabels": [
+  "Modell",
+  "Material",
+  "Licht",
+  "Kamera",
+  "Render",
+  "Bauleiter"
+ ],
+ "heroMint": 5,
+ "fakten": [
+  [
+   "ca. 30 Min.",
+   "Einrichtung"
+  ],
+  [
+   "ab Pro",
+   "Claude-Abo"
+  ],
+  [
+   "0 €",
+   "Blender und Skills"
+  ]
+ ],
+ "ehrlich": {
+  "intro": "Im Reel sieht es aus wie Zauberei. Hier ist, was wirklich dahintersteckt:",
+  "punkte": [
+   [
+    "Blender und die 95 Skills sind gratis.",
+    "Claude Code ist es nicht. Du brauchst ein Claude-Abo ab „Pro“. Mit dem kostenlosen Konto geht es nicht."
+   ],
+   [
+    "Selten perfekt beim ersten Versuch.",
+    "Die KI baut einen ersten Stand. Dann sagst du, was anders soll, zum Beispiel „Felgen dunkler“. Ein paar Runden sind normal."
+   ],
+   [
+    "Die Werkzeuge kommen von freien Entwicklern.",
+    "Die Verbindung und die Skills sind nicht von Blender und nicht von Anthropic. Die KI darf in Blender Befehle ausführen. Speichere deshalb vorher immer deine Arbeit."
+   ]
+  ]
+ },
+ "brauchst": [
+  "<b>Einen Windows- oder Mac-Computer<\/b>. Die Befehle unten sind für Windows. Für den Mac stehen sie auf den Seiten unter „Quellen“.",
+  "<b>Ein Claude-Abo ab „Pro“<\/b> (claude.ai).",
+  "<b>Blender<\/b>, kostenlos von <a href=\"https://www.blender.org/download/\">blender.org<\/a>.",
+  "<b>Einen leeren Ordner<\/b>, z. B. auf dem Desktop: <code>mein-3d<\/code>."
+ ],
+ "brauchstTipp": "Du musst nicht programmieren. Du kopierst nur ein paar Befehle und schreibst danach ganz normal mit Claude.",
+ "schritte": [
+  {
+   "titel": "Blender installieren",
+   "zeit": "ca. 5 Minuten",
+   "teile": [
+    {
+     "ol": [
+      "Auf <a href=\"https://www.blender.org/download/\">blender.org/download<\/a> die Version für deinen Computer laden.",
+      "Installieren und Blender einmal öffnen, dann wieder schließen."
+     ]
+    },
+    {
+     "tip": "Blender sieht am Anfang wild aus. Keine Sorge: Du musst darin fast nichts selbst klicken."
+    }
+   ]
+  },
+  {
+   "titel": "Claude Code installieren",
+   "zeit": "ca. 10 Minuten",
+   "teile": [
+    {
+     "ol": [
+      "Startmenü öffnen, <b>PowerShell<\/b> tippen und öffnen.",
+      "Den Befehl unten kopieren, in PowerShell mit Rechtsklick einfügen und Enter drücken. Es dauert ein paar Minuten, ohne Fortschrittsbalken.",
+      "PowerShell schließen und neu öffnen. Dann <code>claude<\/code> eingeben und Enter.",
+      "Es öffnet sich der Browser. Mit deinem Claude-Konto anmelden."
+     ]
+    },
+    {
+     "prompt": {
+      "label": "In PowerShell einfügen",
+      "text": "irm https://claude.ai/install.ps1 | iex"
+     }
+    },
+    {
+     "tip": "Kommt „claude wird nicht erkannt“? PowerShell einmal ganz schließen und neu öffnen. Hilft das nicht, sieh unter „Quellen“ bei Claude Code nach."
+    }
+   ]
+  },
+  {
+   "titel": "Blender mit Claude verbinden",
+   "zeit": "ca. 5 Minuten",
+   "teile": [
+    {
+     "p": "Ein kleines Gratis-Werkzeug namens <b>MCP for Blender<\/b> ist die Brücke. Ein Befehl richtet alles ein."
+    },
+    {
+     "prompt": {
+      "label": "In PowerShell einfügen",
+      "text": "irm https://www.mcp-for-blender.com/install.ps1 | iex"
+     }
+    },
+    {
+     "ol": [
+      "Das Werkzeug zeigt eine Liste von Programmen. Wähle <b>Claude Code<\/b> aus und bestätige mit Enter.",
+      "PowerShell schließen. Blender öffnen.",
+      "Im 3D-Fenster die Taste <b>N<\/b> drücken. Rechts erscheint der Reiter <b>„MCP for Blender“<\/b>.",
+      "Steht dort <b>„Start MCP Server“<\/b>, einmal klicken."
+     ]
+    },
+    {
+     "tip": "Kein Reiter nach Taste N? In Blender <b>Bearbeiten → Einstellungen → Add-ons<\/b> öffnen und <b>„MCP for Blender“<\/b> einschalten."
+    },
+    {
+     "tip": "Windows blockiert den Befehl? Dann zuerst <code>winget install --id=astral-sh.uv -e<\/code>, PowerShell neu öffnen und <code>uvx mcp-for-blender setup<\/code> eingeben."
+    }
+   ]
+  },
+  {
+   "titel": "Die 95 Fähigkeiten holen",
+   "zeit": "ca. 5 Minuten",
+   "teile": [
+    {
+     "p": "Die Skills sind 95 kurze Anleitungen für Claude: Modellieren, Material, Licht, Kamera und mehr. Ein Skill ist der Bauleiter, er verteilt die Arbeit. Das Herunterladen erledigt Claude selbst."
+    },
+    {
+     "ol": [
+      "Auf dem Desktop den Ordner <code>mein-3d<\/code> anlegen und öffnen.",
+      "Oben in die Adresszeile des Ordners klicken, <code>powershell<\/code> tippen und Enter. PowerShell öffnet sich direkt in diesem Ordner.",
+      "<code>claude<\/code> eingeben und Enter.",
+      "Diesen Text an Claude schicken:"
+     ]
+    },
+    {
+     "prompt": {
+      "text": "Lade das Projekt https://github.com/arjun988/blender-skills herunter und kopiere den Ordner .claude/skills daraus in diesen Ordner nach .claude/skills. Zeig mir danach, wie viele Skills angekommen sind."
+     }
+    },
+    {
+     "p": "Danach <code>/exit<\/code> eingeben und <code>claude<\/code> neu starten. Jetzt kennt Claude die Skills."
+    },
+    {
+     "tip": "Fragt Claude, ob es einen Befehl ausführen darf? Lies kurz mit und bestätige. So behältst du den Überblick."
+    }
+   ]
+  },
+  {
+   "titel": "Beschreiben und bauen lassen",
+   "zeit": "ab 5 Minuten",
+   "teile": [
+    {
+     "ol": [
+      "Blender öffnen und prüfen, dass der MCP-Server läuft (Taste N).",
+      "Im Ordner <code>mein-3d<\/code> wie in Schritt 4 PowerShell öffnen und <code>claude<\/code> eingeben.",
+      "Beschreiben, was du willst. Ersetze die <mark>markierten<\/mark> Teile."
+     ]
+    },
+    {
+     "prompt": {
+      "text": "Bau mir in Blender [[EINEN ROTEN SPORTWAGEN AUF EINER KLEINEN RENNSTRECKE]]. Stil: [[MINIATUR-LOOK, ABENDLICHT]]. Bau alles in einem Durchgang und zeig mir am Ende das fertige Bild."
+     }
+    },
+    {
+     "p": "Du siehst in Blender live, wie die Szene entsteht. Passt etwas nicht, schreib es einfach: „Mach die Felgen dunkler“ oder „Kamera tiefer“."
+    },
+    {
+     "tip": "Klein anfangen: erst ein Objekt, dann die Umgebung. Hast du ein Foto als Vorbild, häng es an und schreib „bau das nach“."
+    }
+   ]
+  }
+ ],
+ "kosten": [
+  [
+   "Blender",
+   "kostenlos"
+  ],
+  [
+   "Blender Skills (95 Fähigkeiten)",
+   "kostenlos"
+  ],
+  [
+   "MCP for Blender (Verbindung)",
+   "kostenlos"
+  ],
+  [
+   "Claude Pro (oder höher)",
+   "Pflicht, Abo"
+  ]
+ ],
+ "kostenHinweis": "Das Bauen zählt gegen dein normales Claude-Nutzungslimit. Große Szenen brauchen mehr davon. Aktuelle Preise findest du direkt bei Anthropic.",
+ "wissen": [
+  [
+   "Brauche ich einen starken Computer?",
+   "Für einfache Modelle reicht ein normaler Laptop. Fürs fertige Bild (Rendern) ist eine gute Grafikkarte schneller."
+  ],
+  [
+   "Was wird an die Entwickler geschickt?",
+   "MCP for Blender sendet nach eigener Angabe eine anonyme Nutzungs-Statistik, ohne deine Inhalte. Wie du das abschaltest, steht in seiner Anleitung unter „Telemetry“."
+  ],
+  [
+   "Darf ich die Modelle verkaufen?",
+   "Was du selbst baust, gehört dir. Lädt Claude fremde Modelle oder Texturen aus dem Netz, prüfe deren Lizenz, bevor du sie verwendest."
+  ]
+ ],
+ "quellen": [
+  [
+   "Blender herunterladen",
+   "https://www.blender.org/download/"
+  ],
+  [
+   "Claude Code installieren",
+   "https://code.claude.com/docs/en/setup"
+  ],
+  [
+   "MCP for Blender (Verbindung)",
+   "https://www.mcp-for-blender.com"
+  ],
+  [
+   "MCP for Blender auf GitHub",
+   "https://github.com/ahujasid/mcp-for-blender"
+  ],
+  [
+   "Blender Skills, 95 Fähigkeiten (GitHub)",
+   "https://github.com/arjun988/blender-skills"
+  ]
+ ],
+ "merksatz": [
+  "Du beschreibst.",
+  "Die KI baut."
+ ],
+ "stand": "Dezember 2026",
+ "standHinweis": "Die Werkzeuge ändern sich oft. Heißt ein Knopf anders, frag Claude einfach direkt: „Wie verbinde ich dich mit Blender?“"
+};
+/* ================= ENDE INHALT ================= */
+
+const $=i=>document.getElementById(i);
+const mk=t=>t.replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+$('tag').textContent='WebMiete24 · Bauanleitung zum Reel „'+A.stichwort+'“';
+$('titel').textContent=A.titel; $('lead').innerHTML=A.lead;
+$('facts').innerHTML=A.fakten.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('merksatz').innerHTML=A.merksatz[0]+'<br><em>'+A.merksatz[1]+'</em>';
+$('stand').textContent='Anleitung von WebMiete24 · Stand '+A.stand+'. '+A.standHinweis;
+const nav=[['ehrlich','Vorab ehrlich'],['brauchst','Was du brauchst'],...A.schritte.map((s,i)=>['s'+(i+1),i?String(i+1):'Schritt 1']),['wissen','Gut zu wissen']];
+$('nav').innerHTML=nav.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+const box=p=>`<div class="prompt"><div class="lbl">${p.label||'An Claude schicken'}</div><pre>${mk(p.text)}</pre><button type="button">Kopieren</button></div>`;
+const part=x=>x.p?`<p>${x.p}</p>`:x.tip?`<p class="tip">${x.tip}</p>`:x.ol?`<ol class="do">${x.ol.map(l=>`<li>${l}</li>`).join('')}</ol>`:x.ul?`<ul class="do">${x.ul.map(l=>`<li>${l}</li>`).join('')}</ul>`:x.prompt?box(x.prompt):x.karten?`<div class="grid6">${x.karten.map(([n,t,s])=>`<div${s?' class="start"':''}><b>${n}</b>${t}</div>`).join('')}</div>`:x.klein?`<p style="font-size:16px;color:var(--soft)">${x.klein}</p>`:'';
+let h=`<section id="ehrlich"><h2>Vorab ehrlich</h2><p>${A.ehrlich.intro}</p><div class="honest">${A.ehrlich.punkte.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div></section>`;
+h+=`<section id="brauchst"><h2>Was du brauchst</h2><ul class="do">${A.brauchst.map(l=>`<li>${l}</li>`).join('')}</ul>${A.brauchstTipp?`<p class="tip">${A.brauchstTipp}</p>`:''}</section>`;
+h+=A.schritte.map((s,i)=>`<section id="s${i+1}" class="step${i==A.schritte.length-1?' last':''}"><div class="num">${i+1}</div><div><h2>${s.titel}</h2><span class="time">${s.zeit}</span>${s.teile.map(part).join('')}</div></section>`).join('');
+h+=`<section id="wissen"><h2>Gut zu wissen</h2><h3>Was es kostet</h3><div class="cost">${A.kosten.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>${A.kostenHinweis?`<p>${A.kostenHinweis}</p>`:''}${A.wissen.map(([q,t])=>`<h3>${q}</h3><p>${t}</p>`).join('')}<h3>Quellen</h3><p style="font-size:16px">${A.quellen.map(([t,u])=>`<a href="${u}">${t}</a>`).join(' · ')}</p></section>`;
+$('main').innerHTML=h;
+if(A.heroLabels&&$('bots')){const P=[[130,140],[250,140],[370,140],[130,215],[250,215],[370,215]];$('bots').innerHTML=A.heroLabels.map((n,i)=>{const[x,y]=P[i],m=i==A.heroMint;return `<g transform="translate(${x} ${y})"><rect x="-22" y="-26" width="44" height="38" rx="12" fill="${m?'#3ee8b5':'#2b4a86'}"/><circle cx="-8" cy="-8" r="4" fill="${m?'#0b1220':'#3ee8b5'}"/><circle cx="8" cy="-8" r="4" fill="${m?'#0b1220':'#3ee8b5'}"/><rect x="-6" y="-42" width="12" height="16" rx="3" fill="#2b4a86"/><text y="32">${n}</text></g>`}).join('')}
+for(const b of document.querySelectorAll('.prompt button')){
+ b.addEventListener('click',async()=>{
+  const pre=b.previousElementSibling;
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Kopiert ✓'}
+  catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert, jetzt kopieren'}
+  setTimeout(()=>b.textContent='Kopieren',2200);
+ });
+}
+}
+</script>
+</body>
+</html>
